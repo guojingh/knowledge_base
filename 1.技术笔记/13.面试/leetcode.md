@@ -763,3 +763,20 @@ func fourSum(nums []int, target int) [][]int {
     return res
 }
 ```
+
+## 字符串
+### 344. 反转字符串
+[题目链接](https://leetcode.cn/problems/reverse-string/description/ "题目链接")
+```go
+func reverseString(s []byte)  {
+
+    // string 本质上是一个 unicode 数组，我们可以使用双指针法实现
+
+    i, j := 0, len(s)-1
+    for  i < j {
+        s[i], s[j] = s[j], s[i]
+        i++
+        j--
+    }
+}
+```
