@@ -810,3 +810,59 @@ func reverse(b []byte) {
     }
 }
 ```
+
+### 151.反转字符串中的单词
+[题目链接](https://leetcode.cn/problems/reverse-words-in-a-string/description/ "题目链接")
+```go
+func reverseWords(s string) string {
+
+    // 分为3部分
+    // 1.去掉冗余空格（快，慢指针）
+    ss := []byte(s)
+    fast, slow := 0, 0
+    // 去掉头部空格
+    for len(ss) > 0 && fast < len(ss) && ss[fast] == ' ' {
+        fast++
+    } 
+ 
+    // 去掉中间的冗余空格
+    for ; fast < len(ss) ; fast++ {
+        if fast - 1 > 0 && ss[fast] == ss[fast-1] && ss[fast] == ' ' {
+            continue
+        } 
+        ss[slow] = ss[fast]
+        slow++
+    }
+
+    // 去掉结尾空格
+    if slow - 1 > 0 && ss[slow-1] ==  ' ' {
+        ss = ss[:slow-1]
+    } else {
+        ss = ss[:slow]
+    }
+    // 2.反转整个字符串
+    reverse(ss)
+    // 3.挨个反战字符串中的每个单词
+    i := 0
+    for i < len(ss) {
+        j := i
+        for ; j < len(ss) && ss[j] != ' '; j++ {
+        }
+        reverse(ss[i:j])
+        i = j
+        i++
+    }
+
+    return string(ss)
+}
+
+func reverse(b []byte) {
+    l := 0
+    r := len(b)-1
+    for l < r {
+        b[l], b[r] = b[r], b[l]
+        l++
+        r--
+    }
+}
+```
