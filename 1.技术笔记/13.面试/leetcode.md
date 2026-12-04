@@ -780,3 +780,33 @@ func reverseString(s []byte)  {
     }
 }
 ```
+
+### 541. 反转字符串 II
+[题目链接](https://leetcode.cn/problems/reverse-string-ii/description/ "题目链接")
+```go
+func reverseStr(s string, k int) string {
+
+    b := []byte(s)
+
+    for i := 0; i < len(b); i += 2 * k {
+        // 如果剩余小于k个，则将剩余字符全部反转
+        if i + k <= len(b) {
+            reverse(b[i:i+k])
+        } else {
+            reverse(b[i:len(b)])
+        }
+    }
+
+    return string(b)
+}
+
+func reverse(b []byte) {
+    i, j := 0, len(b)-1
+
+    for i < j {
+        b[i], b[j] = b[j], b[i]
+        i++
+        j--
+    }
+}
+```
