@@ -866,3 +866,50 @@ func reverse(b []byte) {
     }
 }
 ```
+
+### 28. 实现 strStr()
+[题目链接](https://leetcode.cn/problems/find-the-index-of-the-first-occurrence-in-a-string/description/ "题目链接")
+```go
+func strStr(haystack string, needle string) int {
+    n := len(needle)
+    if n == 0 {
+        return 0
+    }
+    // 模式串的指针
+    j := 0
+    // 获取next数组
+    next := make([]int, n)
+    getNext(next, needle)
+    // i 匹配串的指针
+    for i := 0; i < len(haystack); i++ {
+        for j > 0 && needle[j] != haystack[i] {
+            j = next[j-1]   // 会退到j的前一位
+        }
+        if needle[j] == haystack[i] {
+            j++
+        }
+
+        if j == n {
+            return i - n + 1
+        }
+    }
+
+    return -1
+}
+
+// 使用 kmp 算法
+// 获取next数组
+func getNext(next []int, s string) {
+    j := 0
+    next[0] = 0
+    for i := 1; i < len(s); i++ {
+        for j > 0 && s[i] != s[j] {
+            j = next[j-1]
+        }
+        if s[i] == s[j] {
+            j++
+        }
+        next[i] = j
+    }
+}
+```
