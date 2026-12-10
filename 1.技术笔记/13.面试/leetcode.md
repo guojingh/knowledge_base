@@ -966,3 +966,48 @@ class MyQueue:
 # param_3 = obj.peek()
 # param_4 = obj.empty()
 ```
+
+### 225. 用队列实现栈
+[题目链接](https://leetcode.cn/problems/implement-stack-using-queues/description/ "题目链接")
+```python
+from collections import deque
+
+class MyStack:
+
+    # 使用一个栈实现队列
+    def __init__(self):
+        self.que = deque()
+
+    # 入栈
+    def push(self, x: int) -> None:
+        self.que.append(x)
+
+    # 出栈
+    def pop(self) -> int:
+        if self.empty():
+            return None
+        for i in range(len(self.que)-1):
+            self.que.append(self.que.popleft())
+        return self.que.popleft()
+
+    def top(self) -> int:
+        if self.empty():
+            return None
+        for i in range(len(self.que)-1):
+            self.que.append(self.que.popleft())
+        tme = self.que.popleft()
+        self.que.append(tme)
+        return tme
+
+    def empty(self) -> bool:
+        return not self.que
+        
+
+
+# Your MyStack object will be instantiated and called as such:
+# obj = MyStack()
+# obj.push(x)
+# param_2 = obj.pop()
+# param_3 = obj.top()
+# param_4 = obj.empty()
+```
