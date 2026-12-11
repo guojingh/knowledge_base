@@ -1034,3 +1034,19 @@ class Solution:
     
         return True if not stack else False
 ```
+
+### 1047. 删除字符串中的所有相邻重复项
+[题目链接](https://leetcode.cn/problems/remove-all-adjacent-duplicates-in-string/description/ "题目链接")
+```python
+class Solution:
+    def removeDuplicates(self, s: str) -> str:
+        # 使用栈匹配重复字符
+        stack = list()
+        for item in s:
+            if stack and stack[-1] == item:
+                stack.pop()
+            else:
+                stack.append(item)
+        
+        return "".join(stack)
+```
