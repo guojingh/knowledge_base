@@ -1083,3 +1083,68 @@ func evalRPN(tokens []string) int {
     return stack[0]
 }
 ```
+
+### 239. 滑动窗口最大值
+[题目链接](https://leetcode.cn/problems/sliding-window-maximum/description/ "题目链接")
+```go
+func maxSlidingWindow(nums []int, k int) []int {    
+    // 使用单调队列解决
+    mQ := NewMQueue()
+    list := []int{}
+    // 将前k位元素推入到队列中
+    for i := 0; i < k; i++ {
+        mQ.Push(nums[i])
+    }
+    // 获取对头元素
+    num := mQ.From()
+    list = append(list, num)
+
+    for i := k; i < len(nums); i++ {
+        mQ.Pop(nums[i-k])
+        mQ.Push(nums[i])
+        num := mQ.From()
+        list = append(list, num)
+    }
+
+    return list
+}
+
+type MQueue struct{
+    Queue []int
+}
+
+// 单调队列构造函数
+func NewMQueue() *MQueue{
+    return &MQueue{
+        Queue: make([]int, 0),
+    }
+}
+
+// 判断队列是否为空
+func (m *MQueue) Empty() bool {
+    return len(m.Queue) == 0
+}
+
+// 获取队头元素
+func (m *MQueue) From() int {
+    return m.Queue[0]
+}
+
+// pop弹出队头元素
+func (m *MQueue) Pop(val int) {
+    if !m.Empty() && val == m.Queue[0] {
+        m.Queue = m.Queue[1:len(m.Queue)]
+    }
+}
+
+// push推入队尾元素
+func (m *MQueue) Push(val int) {
+    for !m.Empty() && val > m.Queue[len(m.Queue)-1] {
+        // 删掉队尾元素
+        m.Queue = m.Queue[:len(m.Queue)-1]
+    }
+    // 推入新元素
+    m.Queue = append(m.Queue, val)
+}
+
+```
