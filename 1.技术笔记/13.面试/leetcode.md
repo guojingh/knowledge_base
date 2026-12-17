@@ -1148,3 +1148,27 @@ func (m *MQueue) Push(val int) {
 }
 
 ```
+
+### 347.前 K 个高频元素
+[题目链接](https://leetcode.cn/problems/top-k-frequent-elements/description/ "题目链接")
+```go
+func topKFrequent(nums []int, k int) []int {
+    
+    // golang中使用 map 实现比较简单
+    kNums := []int{}
+    kMap := map[int]int{}
+    for _,item := range nums {
+        kMap[item]++
+    }
+    for k, _ := range kMap {
+        kNums = append(kNums, k)
+    }
+
+    // 这里排序其实相当于优先级队列的作用，该题可以使用维护一个小顶堆进行实现
+    sort.Slice(kNums,func (a,b int)bool{
+        return kMap[kNums[a]]>kMap[kNums[b]]
+    })
+
+    return kNums[:k]
+}
+```
